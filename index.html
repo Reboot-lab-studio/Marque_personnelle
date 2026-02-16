@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dois-je construire une marque personnelle ? | Le quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F7F5F0;
+    --color-surface: #FFFFFF;
+    --color-accent: #2E5A4C;
+    --color-accent-light: #EDF2F0;
+    --color-accent-hover: #3D7A66;
+    --color-text: #1A1A1A;
+    --color-text-muted: #6B6B6B;
+    --color-border: #E0DDD6;
+    --color-yes: #2E5A4C;
+    --color-no: #8B4513;
+    --color-neutral: #6B6B6B;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --radius: 12px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+    --shadow-hover: 0 4px 30px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ===== HEADER ===== */
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease;
+  }
+
+  .quiz-header .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background: var(--color-accent-light);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.15;
+    color: var(--color-text);
+    margin-bottom: 16px;
+  }
+
+  .quiz-header p {
+    font-size: 16px;
+    color: var(--color-text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ===== PROGRESS ===== */
+  .progress-wrap {
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--color-border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== QUESTION CARD ===== */
+  .question-card {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    animation: fadeUp 0.5s ease;
+  }
+
+  .question-number {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3.5vw, 26px);
+    line-height: 1.35;
+    margin-bottom: 32px;
+    color: var(--color-text);
+  }
+
+  /* ===== OPTIONS ===== */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--color-bg);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    text-align: left;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 12px rgba(46,90,76,0.08);
+  }
+
+  .option-btn.selected {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+  }
+
+  .option-btn .dot {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option-btn.selected .dot {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .option-btn.selected .dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* ===== NAVIGATION ===== */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+
+  .btn-back {
+    background: transparent;
+    color: var(--color-text-muted);
+    padding: 12px 16px;
+  }
+
+  .btn-back:hover { color: var(--color-text); }
+
+  .btn-next {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  .btn-next:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(46,90,76,0.25);
+  }
+
+  .btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ===== RESULT ===== */
+  .result-card {
+    animation: fadeUp 0.6s ease;
+  }
+
+  .result-verdict {
+    text-align: center;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 48px 36px 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    margin-bottom: 24px;
+  }
+
+  .result-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+  }
+
+  .result-icon.go { background: #E8F5E9; }
+  .result-icon.wait { background: #FFF3E0; }
+  .result-icon.skip { background: #FFEBEE; }
+
+  .result-verdict h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 34px);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .result-verdict p {
+    font-size: 16px;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .score-bar-wrap {
+    margin: 32px auto 0;
+    max-width: 400px;
+  }
+
+  .score-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .score-labels .label-no { color: var(--color-no); }
+  .score-labels .label-yes { color: var(--color-yes); }
+
+  .score-track {
+    height: 10px;
+    background: linear-gradient(90deg, #D4A574 0%, #E0DDD6 50%, #2E5A4C 100%);
+    border-radius: 100px;
+    position: relative;
+  }
+
+  .score-marker {
+    position: absolute;
+    top: -6px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border: 3px solid var(--color-text);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    transition: left 1s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  /* Detail breakdown */
+  .result-details {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--color-border);
+    margin-bottom: 24px;
+  }
+
+  .result-details h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .detail-item:last-child { border-bottom: none; }
+
+  .detail-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    min-width: 80px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .badge-go { background: #E8F5E9; color: #2E7D32; }
+  .badge-wait { background: #FFF3E0; color: #E65100; }
+  .badge-skip { background: #FFEBEE; color: #C62828; }
+
+  .detail-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  /* CTA */
+  .result-cta {
+    text-align: center;
+    padding: 32px;
+    background: var(--color-accent-light);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+
+  .result-cta p {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+  }
+
+  .btn-restart {
+    background: var(--color-accent);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .btn-restart:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hidden { display: none !important; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px 60px; }
+    .question-card { padding: 28px 20px; }
+    .result-verdict { padding: 36px 20px; }
+    .result-details { padding: 24px 20px; }
+  }
+
+  /* ===== CREDIT ===== */
+  .credit {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .credit a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="quiz-header">
+    <div class="tag">Chapitre 1 - Exercice interactif</div>
+    <h1>Dois-je construire une marque personnelle ?</h1>
+    <p>10 questions pour savoir si le Personal Branding est le bon levier pour atteindre vos objectifs. Environ 3 minutes.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-info">
+      <span id="progressLabel">Question 1 sur 10</span>
+      <span id="progressPercent">10%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 10%"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ AREA -->
+  <div id="quizArea"></div>
+
+  <!-- RESULT AREA -->
+  <div id="resultArea" class="hidden"></div>
+
+  <div class="credit">
+    Extrait du livre <em>Personal Branding</em> de Benjamin Chaminade
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Vos clients potentiels vous recherchent-ils activement avant de vous contacter ?",
+    hint: "Ils comparent des experts, lisent des contenus, demandent des recommandations.",
+    options: [
+      { text: "Oui, ils me trouvent via des recherches ou du contenu", score: 2 },
+      { text: "Parfois, mais surtout par bouche-a-oreille direct", score: 1 },
+      { text: "Non, c'est moi qui prospecte ou j'ai un reseau ferme", score: 0 }
+    ]
+  },
+  {
+    q: "La confiance est-elle un facteur decisif dans la decision d'achat de vos clients ?",
+    hint: "Plus le service est cher ou complexe, plus la confiance est importante.",
+    options: [
+      { text: "Oui, on m'achete d'abord pour ma credibilite personnelle", score: 2 },
+      { text: "En partie, mais le prix ou le produit comptent davantage", score: 1 },
+      { text: "Non, la decision repose surtout sur d'autres criteres", score: 0 }
+    ]
+  },
+  {
+    q: "Votre expertise est-elle difficile a evaluer sans preuves visibles ?",
+    hint: "Conseil, coaching, formation, strategie... vs produit tangible qu'on peut tester.",
+    options: [
+      { text: "Oui, les prospects ne peuvent pas 'essayer' avant d'acheter", score: 2 },
+      { text: "En partie, j'ai quelques preuves mais pas assez", score: 1 },
+      { text: "Non, mon produit ou service parle de lui-meme", score: 0 }
+    ]
+  },
+  {
+    q: "Vendez-vous du conseil, de la formation ou des services a haute valeur ajoutee ?",
+    hint: "Services intellectuels, prestations sur mesure, accompagnement premium.",
+    options: [
+      { text: "Oui, c'est le coeur de mon activite", score: 2 },
+      { text: "En partie, j'ai aussi des produits ou services standardises", score: 1 },
+      { text: "Non, je vends principalement des produits ou des services simples", score: 0 }
+    ]
+  },
+  {
+    q: "Votre marche est-il sature de concurrents qui offrent des services similaires ?",
+    hint: "Si 10 personnes font la meme chose que vous, la differenciation devient critique.",
+    options: [
+      { text: "Oui, je dois absolument me differencier pour exister", score: 2 },
+      { text: "Moyennement, il y a de la concurrence mais j'ai ma place", score: 1 },
+      { text: "Non, je suis sur un marche de niche avec peu de concurrents", score: 0 }
+    ]
+  },
+  {
+    q: "Avez-vous deja une offre claire, testee et validee par des clients ?",
+    hint: "Tom Peters : 'L'excellence d'abord, la visibilite ensuite.'",
+    options: [
+      { text: "Oui, j'ai des clients satisfaits et une offre bien definie", score: 2 },
+      { text: "J'ai une offre mais elle evolue encore beaucoup", score: 1 },
+      { text: "Non, je suis encore en train de definir ce que je propose", score: 0 }
+    ]
+  },
+  {
+    q: "Si 10 000 personnes qualifiees decouvraient votre contenu demain, auriez-vous quelque chose a leur vendre ?",
+    hint: "C'est le test decisif du chapitre 1.",
+    options: [
+      { text: "Oui, j'ai une offre prete et je pourrais les accueillir", score: 2 },
+      { text: "Presque, il me manque quelques ajustements", score: 1 },
+      { text: "Non, je n'ai rien de concret a proposer aujourd'hui", score: 0 }
+    ]
+  },
+  {
+    q: "Etes-vous pret a investir du temps regulierement dans la creation de contenu (meme 2h par semaine) ?",
+    hint: "La regularite compte plus que le volume.",
+    options: [
+      { text: "Oui, j'ai le temps et l'envie de m'y engager", score: 2 },
+      { text: "Difficilement, mais je pourrais m'organiser", score: 1 },
+      { text: "Non, ca me detournerait de mon coeur de metier", score: 0 }
+    ]
+  },
+  {
+    q: "Votre objectif professionnel est-il defini avec precision ?",
+    hint: "'Je veux reussir' n'est pas une reponse. Un montant, un delai, une position : voila un objectif.",
+    options: [
+      { text: "Oui, je sais exactement ce que je veux atteindre et quand", score: 2 },
+      { text: "J'ai une direction mais pas d'objectif chiffre", score: 1 },
+      { text: "Non, je cherche encore ma voie", score: 0 }
+    ]
+  },
+  {
+    q: "Etes-vous dans un secteur ou la discretion est valorisee ?",
+    hint: "Certains secteurs privilegient la confidentialite a la visibilite publique.",
+    options: [
+      { text: "Non, la visibilite est un atout dans mon secteur", score: 2 },
+      { text: "Un peu, mais le personal branding reste possible", score: 1 },
+      { text: "Oui, se mettre en avant serait mal percu", score: 0 }
+    ]
+  }
+];
+
+let currentQ = 0;
+let answers = new Array(questions.length).fill(null);
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const selected = answers[currentQ];
+
+  document.getElementById("progressLabel").textContent = `Question ${currentQ + 1} sur ${questions.length}`;
+  const pct = Math.round(((currentQ + 1) / questions.length) * 100);
+  document.getElementById("progressPercent").textContent = `${pct}%`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  let html = `<div class="question-card" key="${currentQ}">
+    <div class="question-number">Question ${currentQ + 1}</div>
+    <div class="question-text">${q.q}</div>
+    <div class="options">`;
+
+  q.options.forEach((opt, i) => {
+    const sel = selected === i ? "selected" : "";
+    html += `<button class="option-btn ${sel}" onclick="selectOption(${i})">
+      <span class="dot"></span>
+      <span>${opt.text}</span>
+    </button>`;
+  });
+
+  html += `</div>
+    <div class="nav-row">
+      <button class="btn btn-back ${currentQ === 0 ? 'hidden' : ''}" onclick="prevQuestion()">&#8592; Precedente</button>
+      <button class="btn btn-next" id="btnNext" onclick="nextQuestion()" ${selected === null ? 'disabled' : ''}>${currentQ === questions.length - 1 ? 'Voir mon resultat' : 'Suivante &#8594;'}</button>
+    </div>
+  </div>`;
+
+  document.getElementById("quizArea").innerHTML = html;
+}
+
+function selectOption(index) {
+  answers[currentQ] = index;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quizArea").classList.add("hidden");
+  document.getElementById("progressWrap").classList.add("hidden");
+  document.getElementById("resultArea").classList.remove("hidden");
+
+  let totalScore = 0;
+  answers.forEach((a, i) => {
+    totalScore += questions[i].options[a].score;
+  });
+
+  const maxScore = questions.length * 2;
+  const pct = Math.round((totalScore / maxScore) * 100);
+
+  let verdict, icon, iconClass, desc, chaptersHint;
+
+  if (pct >= 70) {
+    verdict = "Foncez, le Personal Branding est votre accelerateur";
+    icon = "\u{1F680}";
+    iconClass = "go";
+    desc = "Votre situation reunit les conditions ideales pour que la construction d'une marque personnelle serve directement vos objectifs. Vous avez une offre, un marche, et un besoin de differenciation. Continuez la lecture du livre avec enthousiasme.";
+    chaptersHint = "Passez directement au chapitre 2 pour etablir votre credibilite.";
+  } else if (pct >= 40) {
+    verdict = "C'est possible, mais consolidez d'abord vos fondations";
+    icon = "\u{1F527}";
+    iconClass = "wait";
+    desc = "Le Personal Branding peut fonctionner pour vous, mais certaines fondations meritent d'etre renforcees avant de vous lancer. Clarifiez votre offre et votre objectif. Relisez la feuille de route du chapitre 1 et completez le Brand Journey Framework du workbook.";
+    chaptersHint = "Concentrez-vous sur le chapitre 1 (objectif) et le chapitre 4 (probleme a resoudre).";
+  } else {
+    verdict = "Ce n'est probablement pas le bon moment";
+    icon = "\u{1F3AF}";
+    iconClass = "skip";
+    desc = "Construire une marque personnelle publique risquerait de vous detourner de ce qui compte vraiment. Investissez d'abord dans l'excellence de votre offre, le networking strategique, ou les alternatives au contenu decrites dans le chapitre 1. Vous pourrez revenir a ce quiz dans 6 mois.";
+    chaptersHint = "Relisez la section 'Les alternatives au contenu public' du chapitre 1.";
+  }
+
+  // Detail breakdown
+  let detailsHtml = "";
+  answers.forEach((a, i) => {
+    const q = questions[i];
+    const opt = q.options[a];
+    let badge, badgeClass;
+    if (opt.score === 2) { badge = "Favorable"; badgeClass = "badge-go"; }
+    else if (opt.score === 1) { badge = "A consolider"; badgeClass = "badge-wait"; }
+    else { badge = "Frein actuel"; badgeClass = "badge-skip"; }
+
+    detailsHtml += `<div class="detail-item">
+      <span class="detail-badge ${badgeClass}">${badge}</span>
+      <span class="detail-text">${q.q.replace(/'/g, "\u2019")}</span>
+    </div>`;
+  });
+
+  document.getElementById("resultArea").innerHTML = `
+    <div class="result-card">
+      <div class="result-verdict">
+        <div class="result-icon ${iconClass}">${icon}</div>
+        <h2>${verdict}</h2>
+        <p>${desc}</p>
+        <div class="score-bar-wrap">
+          <div class="score-labels">
+            <span class="label-no">Pas maintenant</span>
+            <span class="label-yes">Foncez</span>
+          </div>
+          <div class="score-track">
+            <div class="score-marker" id="scoreMarker" style="left: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-details">
+        <h3>Votre diagnostic detaille</h3>
+        ${detailsHtml}
+      </div>
+
+      <div class="result-cta">
+        <p>${chaptersHint}</p>
+        <button class="btn-restart" onclick="restart()">Refaire le quiz</button>
+      </div>
+    </div>`;
+
+  // Animate marker
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.getElementById("scoreMarker").style.left = `${pct}%`;
+    });
+  });
+}
+
+function restart() {
+  currentQ = 0;
+  answers = new Array(questions.length).fill(null);
+  document.getElementById("quizArea").classList.remove("hidden");
+  document.getElementById("progressWrap").classList.remove("hidden");
+  document.getElementById("resultArea").classList.add("hidden");
+  renderQuestion();
+}
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
