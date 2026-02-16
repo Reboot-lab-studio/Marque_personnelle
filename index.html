@@ -440,7 +440,7 @@
 
   <!-- HEADER -->
   <div class="quiz-header">
-    <div class="tag">Chapitre 1 - Exercice interactif</div>
+    <div class="tag">Chapitre 1 - Exercice intéractif</div>
     <h1>Dois-je construire une marque personnelle ?</h1>
     <p>10 questions pour savoir si le Personal Branding est le bon levier pour atteindre vos objectifs. Environ 3 minutes.</p>
   </div>
@@ -463,7 +463,7 @@
   <div id="resultArea" class="hidden"></div>
 
   <div class="credit">
-    Extrait du livre <em>Personal Branding</em> de Benjamin Chaminade
+    Extrait du livre <em>Le guide Stratégique de Personal Branding</em> de Benjamin Chaminade
   </div>
 </div>
 
@@ -474,87 +474,87 @@ const questions = [
     hint: "Ils comparent des experts, lisent des contenus, demandent des recommandations.",
     options: [
       { text: "Oui, ils me trouvent via des recherches ou du contenu", score: 2 },
-      { text: "Parfois, mais surtout par bouche-a-oreille direct", score: 1 },
-      { text: "Non, c'est moi qui prospecte ou j'ai un reseau ferme", score: 0 }
+      { text: "Parfois, mais surtout par bouche-à-oreille direct", score: 1 },
+      { text: "Non, c'est moi qui prospecte ou j'ai un réseau ferme", score: 0 }
     ]
   },
   {
-    q: "La confiance est-elle un facteur decisif dans la decision d'achat de vos clients ?",
+    q: "La confiance est-elle un facteur décisif dans la décision d'achat de vos clients ?",
     hint: "Plus le service est cher ou complexe, plus la confiance est importante.",
     options: [
       { text: "Oui, on m'achete d'abord pour ma credibilite personnelle", score: 2 },
       { text: "En partie, mais le prix ou le produit comptent davantage", score: 1 },
-      { text: "Non, la decision repose surtout sur d'autres criteres", score: 0 }
+      { text: "Non, la decision repose surtout sur d'autres critères", score: 0 }
     ]
   },
   {
-    q: "Votre expertise est-elle difficile a evaluer sans preuves visibles ?",
+    q: "Votre expertise est-elle difficile a évaluer sans preuves visibles ?",
     hint: "Conseil, coaching, formation, strategie... vs produit tangible qu'on peut tester.",
     options: [
-      { text: "Oui, les prospects ne peuvent pas 'essayer' avant d'acheter", score: 2 },
+      { text: "Oui, les prospects ne peuvent pas essayer avant d'acheter", score: 2 },
       { text: "En partie, j'ai quelques preuves mais pas assez", score: 1 },
-      { text: "Non, mon produit ou service parle de lui-meme", score: 0 }
+      { text: "Non, mon produit ou service parle de lui-même", score: 0 }
     ]
   },
   {
-    q: "Vendez-vous du conseil, de la formation ou des services a haute valeur ajoutee ?",
+    q: "Vendez-vous du conseil, de la formation ou des services à haute valeur ajoutée ?",
     hint: "Services intellectuels, prestations sur mesure, accompagnement premium.",
     options: [
-      { text: "Oui, c'est le coeur de mon activite", score: 2 },
-      { text: "En partie, j'ai aussi des produits ou services standardises", score: 1 },
+      { text: "Oui, c'est le coeur de mon activité", score: 2 },
+      { text: "En partie, j'ai aussi des produits ou services standardisés", score: 1 },
       { text: "Non, je vends principalement des produits ou des services simples", score: 0 }
     ]
   },
   {
-    q: "Votre marche est-il sature de concurrents qui offrent des services similaires ?",
-    hint: "Si 10 personnes font la meme chose que vous, la differenciation devient critique.",
+    q: "Votre marché est-il sature de concurrents qui offrent des services similaires ?",
+    hint: "Si 10 personnes font la même chose que vous, la différenciation devient critique.",
     options: [
-      { text: "Oui, je dois absolument me differencier pour exister", score: 2 },
+      { text: "Oui, je dois absolument me différencier pour exister", score: 2 },
       { text: "Moyennement, il y a de la concurrence mais j'ai ma place", score: 1 },
       { text: "Non, je suis sur un marche de niche avec peu de concurrents", score: 0 }
     ]
   },
   {
-    q: "Avez-vous deja une offre claire, testee et validee par des clients ?",
-    hint: "Tom Peters : 'L'excellence d'abord, la visibilite ensuite.'",
+    q: "Avez-vous déjà une offre claire, testée et validée par des clients ?",
+    hint: "Tom Peters : 'L'excellence d'abord, la visibilité ensuite.'",
     options: [
-      { text: "Oui, j'ai des clients satisfaits et une offre bien definie", score: 2 },
-      { text: "J'ai une offre mais elle evolue encore beaucoup", score: 1 },
-      { text: "Non, je suis encore en train de definir ce que je propose", score: 0 }
+      { text: "Oui, j'ai des clients satisfaits et une offre bien définie", score: 2 },
+      { text: "J'ai une offre mais elle évolue encore beaucoup", score: 1 },
+      { text: "Non, je suis encore en train de définir ce que je propose", score: 0 }
     ]
   },
   {
-    q: "Si 10 000 personnes qualifiees decouvraient votre contenu demain, auriez-vous quelque chose a leur vendre ?",
-    hint: "C'est le test decisif du chapitre 1.",
+    q: "Si 10 000 personnes qualifiées découvraient votre contenu demain, auriez-vous quelque chose a leur vendre ?",
+    hint: "C'est le test décisif du chapitre 1.",
     options: [
-      { text: "Oui, j'ai une offre prete et je pourrais les accueillir", score: 2 },
+      { text: "Oui, j'ai une offre prête et je pourrais les accueillir", score: 2 },
       { text: "Presque, il me manque quelques ajustements", score: 1 },
       { text: "Non, je n'ai rien de concret a proposer aujourd'hui", score: 0 }
     ]
   },
   {
-    q: "Etes-vous pret a investir du temps regulierement dans la creation de contenu (meme 2h par semaine) ?",
-    hint: "La regularite compte plus que le volume.",
+    q: "Êtes-vous prêt a investir du temps regulierement dans la création de contenu (meme 2h par semaine) ?",
+    hint: "La regularité compte plus que le volume.",
     options: [
       { text: "Oui, j'ai le temps et l'envie de m'y engager", score: 2 },
       { text: "Difficilement, mais je pourrais m'organiser", score: 1 },
-      { text: "Non, ca me detournerait de mon coeur de metier", score: 0 }
+      { text: "Non, ca me détournerait de mon coeur de métier", score: 0 }
     ]
   },
   {
-    q: "Votre objectif professionnel est-il defini avec precision ?",
-    hint: "'Je veux reussir' n'est pas une reponse. Un montant, un delai, une position : voila un objectif.",
+    q: "Votre objectif professionnel est-il défini avec précision ?",
+    hint: "'Je veux réussir' n'est pas une réponse. Un montant, un délai, une position : voilà un objectif.",
     options: [
       { text: "Oui, je sais exactement ce que je veux atteindre et quand", score: 2 },
-      { text: "J'ai une direction mais pas d'objectif chiffre", score: 1 },
+      { text: "J'ai une direction mais pas d'objectif chiffré", score: 1 },
       { text: "Non, je cherche encore ma voie", score: 0 }
     ]
   },
   {
-    q: "Etes-vous dans un secteur ou la discretion est valorisee ?",
-    hint: "Certains secteurs privilegient la confidentialite a la visibilite publique.",
+    q: "Êtes-vous dans un secteur ou la discrétion est valorisée ?",
+    hint: "Certains secteurs privilégient la confidentialité à la visibilité publique.",
     options: [
-      { text: "Non, la visibilite est un atout dans mon secteur", score: 2 },
+      { text: "Non, la visibilité est un atout dans mon secteur", score: 2 },
       { text: "Un peu, mais le personal branding reste possible", score: 1 },
       { text: "Oui, se mettre en avant serait mal percu", score: 0 }
     ]
@@ -634,22 +634,22 @@ function showResult() {
   let verdict, icon, iconClass, desc, chaptersHint;
 
   if (pct >= 70) {
-    verdict = "Foncez, le Personal Branding est votre accelerateur";
+    verdict = "Foncez, le Personal Branding est votre accélerateur";
     icon = "\u{1F680}";
     iconClass = "go";
-    desc = "Votre situation reunit les conditions ideales pour que la construction d'une marque personnelle serve directement vos objectifs. Vous avez une offre, un marche, et un besoin de differenciation. Continuez la lecture du livre avec enthousiasme.";
-    chaptersHint = "Passez directement au chapitre 2 pour etablir votre credibilite.";
+    desc = "Votre situation réunit les conditions ideales pour que la construction d'une marque personnelle serve directement vos objectifs. Vous avez une offre, un marché, et un besoin de différenciation. Continuez la lecture du livre avec enthousiasme.";
+    chaptersHint = "Passez directement au chapitre 2 pour établir votre crédibilité.";
   } else if (pct >= 40) {
     verdict = "C'est possible, mais consolidez d'abord vos fondations";
     icon = "\u{1F527}";
     iconClass = "wait";
-    desc = "Le Personal Branding peut fonctionner pour vous, mais certaines fondations meritent d'etre renforcees avant de vous lancer. Clarifiez votre offre et votre objectif. Relisez la feuille de route du chapitre 1 et completez le Brand Journey Framework du workbook.";
-    chaptersHint = "Concentrez-vous sur le chapitre 1 (objectif) et le chapitre 4 (probleme a resoudre).";
+    desc = "Le Personal Branding peut fonctionner pour vous, mais certaines fondations méritent d'être renforcées avant de vous lancer. Clarifiez votre offre et votre objectif. Relisez la feuille de route du chapitre 1 et complétez le Brand Journey Framework du workbook.";
+    chaptersHint = "Concentrez-vous sur le chapitre 1 (objectif) et le chapitre 4 (problême a résoudre).";
   } else {
     verdict = "Ce n'est probablement pas le bon moment";
     icon = "\u{1F3AF}";
     iconClass = "skip";
-    desc = "Construire une marque personnelle publique risquerait de vous detourner de ce qui compte vraiment. Investissez d'abord dans l'excellence de votre offre, le networking strategique, ou les alternatives au contenu decrites dans le chapitre 1. Vous pourrez revenir a ce quiz dans 6 mois.";
+    desc = "Construire une marque personnelle publique risquerait de vous détourner de ce qui compte vraiment. Investissez d'abord dans l'excellence de votre offre, le networking stratégique, ou les alternatives au contenu décrites dans le chapitre 1. Vous pourrez revenir à ce quiz dans 6 mois.";
     chaptersHint = "Relisez la section 'Les alternatives au contenu public' du chapitre 1.";
   }
 
